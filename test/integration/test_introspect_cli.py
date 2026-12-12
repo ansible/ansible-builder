@@ -39,6 +39,21 @@ def test_introspect_with_user_reqs(cli, data_dir, tmp_path):
     assert 'pytest  # from collection user' in pip_data
 
 
+def test_introspect_repeated_user_pip(cli, data_dir, tmp_path):
+    first_file = tmp_path / 'first.txt'
+    second_file = tmp_path / 'second.txt'
+    first_file.write_text('first-package\n')
+    second_file.write_text('second-package\n')
+    pip_out = tmp_path / 'pip-output.txt'
+
+    result = cli(f'ansible-builder introspect {data_dir} --user-pip={first_file} '
+                 f'--user-pip={second_file} --write-pip={pip_out}', allow_error=True)
+
+    assert result.rc == 2
+    assert 'argument --user-pip: may only be specified once' in result.stderr
+    assert not pip_out.exists()
+
+
 def test_introspect_exclude_python(cli, data_dir, tmp_path):
     exclude_file = tmp_path / 'exclude.txt'
     exclude_file.write_text("pytz\npython-dateutil\n")

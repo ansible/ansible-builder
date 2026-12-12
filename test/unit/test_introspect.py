@@ -107,6 +107,18 @@ def test_parse_args_default_action():
     assert parser.write_bindep == write_bindep
 
 
+@pytest.mark.parametrize('options', [
+    ['--user-pip=a.txt', '--user-pip=b.txt'],
+    ['--user-pip', 'a.txt', '--user-pip', 'a.txt'],
+    ['--user-pip=', '--user-pip=b.txt'],
+])
+def test_parse_args_repeated_user_pip(options, capsys):
+    with pytest.raises(SystemExit) as exc:
+        parse_args(['introspect', *options])
+    assert exc.value.code == 2
+    assert 'argument --user-pip: may only be specified once' in capsys.readouterr().err
+
+
 def test_yaml_extension(data_dir):
     """
     Test that introspection recognizes a collection meta directory EE with a .yaml file extension.
