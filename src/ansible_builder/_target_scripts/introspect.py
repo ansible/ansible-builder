@@ -424,6 +424,13 @@ def run_introspect(args, log):
     sys.exit(0)
 
 
+class _StoreOnce(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            raise argparse.ArgumentError(self, 'may only be specified once')
+        setattr(namespace, self.dest, values)
+
+
 def create_introspect_parser(parser):
     introspect_parser = parser.add_parser(
         'introspect',
@@ -446,7 +453,7 @@ def create_introspect_parser(parser):
     )
 
     introspect_parser.add_argument(
-        '--user-pip', dest='user_pip',
+        '--user-pip', dest='user_pip', action=_StoreOnce,
         help='An additional file to combine with collection pip requirements.'
     )
     introspect_parser.add_argument(

@@ -298,6 +298,7 @@ introspected collections to the specified file.
 
 Specify an additional pip requirements file to combine with collection requirements. This is useful when you have
 custom Python dependencies that should be included alongside the collection dependencies.
+This option can only be specified once.
 
 .. code::
 
