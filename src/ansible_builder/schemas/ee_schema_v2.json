@@ -1,0 +1,104 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "version": {
+            "description": "The EE schema version number",
+            "type": "number"
+        },
+        "ansible_config": {
+            "type": "string"
+        },
+        "build_arg_defaults": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "ANSIBLE_GALAXY_CLI_COLLECTION_OPTS": {
+                    "type": "string"
+                },
+                "ANSIBLE_GALAXY_CLI_ROLE_OPTS": {
+                    "type": "string"
+                }
+            }
+        },
+        "dependencies": {
+            "description": "The dependency stuff",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "python": {
+                    "description": "The python dependency file",
+                    "type": "string"
+                },
+                "galaxy": {
+                    "description": "The Galaxy dependency file",
+                    "type": "string"
+                },
+                "system": {
+                    "description": "The system dependency file",
+                    "type": "string"
+                }
+            }
+        },
+        "additional_build_steps": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "prepend": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                "append": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "images": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "base_image": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "signature_original_name": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "builder_image": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "signature_original_name": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
